@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Neutral on purpose: this is what a link preview shows. -->
+<title>A little notebook</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A little notebook">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__ORIGIN__/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efe5d0">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/caveat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/private/content.js" defer></script>
+<script src="/js/app.js" defer></script>
+</head>
+<body>
+<!-- Pencil filter + reusable sketches. Hidden; referenced by <use>. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+    <symbol id="lily" viewBox="0 0 120 220">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 218 C58 170 64 130 60 92"/>
+        <path d="M60 170 C40 160 30 146 28 128 C44 134 54 146 60 162"/>
+        <path d="M61 140 C78 132 90 118 92 100 C78 106 66 118 61 132"/>
+        <path d="M60 92 C46 84 30 60 24 34 C40 44 54 62 60 84"/>
+        <path d="M60 92 C74 84 90 60 96 34 C80 44 66 62 60 84"/>
+        <path d="M60 90 C56 64 56 30 60 6 C64 30 64 64 60 90"/>
+        <path d="M60 92 C48 96 30 104 16 100 C28 92 46 88 60 90"/>
+        <path d="M60 92 C72 96 90 104 104 100 C92 92 74 88 60 90"/>
+        <path d="M58 86 L52 58 M62 86 L68 58 M60 86 L60 54" stroke-width="1"/>
+        <circle cx="52" cy="56" r="1.8"/><circle cx="68" cy="56" r="1.8"/><circle cx="60" cy="52" r="1.8"/>
+        <path d="M36 40 C44 54 50 66 56 78 M84 40 C76 54 70 66 64 78" stroke-width=".7" opacity=".6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#letter-scene">Skip to the letter</a>
+
+<main id="book">
+
+  <!-- ============== SCENE 1: THE FIRST PAGE ============== -->
+  <section class="scene scene-first" id="first-scene" aria-labelledby="cover-line">
+    <div class="page cover" id="cover">
+      <div class="spine" aria-hidden="true">
+        <svg class="spine-lily" viewBox="0 0 120 220"><use href="#lily"/></svg>
+      </div>
+      <div class="cover-inner">
+        <p class="stamp" data-text="cover.stamp"></p>
+        <h1 class="cover-line hand" id="cover-line" tabindex="-1" data-text="cover.line"></h1>
+        <button class="btn" id="open-note" type="button" data-text="cover.button"></button>
+      </div>
+      <span class="elastic" aria-hidden="true"></span>
+    </div>
+
+    <div class="page first-page" id="first-page" hidden>
+      <span class="page-no" aria-hidden="true">1</span>
+      <div class="entry">
+        <figure class="note-slip">
+          <span class="tape tape-a" aria-hidden="true"></span>
+          <figcaption class="slip-label" data-text="firstPage.noteLabel"></figcaption>
+          <blockquote class="slip-text" id="note-excerpt" tabindex="-1" data-text="firstPage.noteExcerpt"></blockquote>
+        </figure>
+        <p class="annotation hand">
+          <svg class="arrow" viewBox="0 0 80 50" aria-hidden="true"><path d="M74 6 C60 30 34 40 10 38 M10 38 L20 30 M10 38 L19 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span data-text="firstPage.annotation"></span>
+        </p>
+        <figure class="print print-01 photo-slot" data-photo="PHOTO_01_EARLY_TOGETHER" hidden>
+          <span class="tape tape-b" aria-hidden="true"></span>
+          <div class="print-img"></div>
+          <figcaption class="hand"></figcaption>
+        </figure>
+        <svg class="margin-lily" viewBox="0 0 120 220" aria-hidden="true"><use href="#lily"/></svg>
+      </div>
+      <div class="page-foot">
+        <button class="next-link" type="button" data-goto="things-scene" data-text="firstPage.next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 2: THE THINGS THAT BECAME OURS ============== -->
+  <section class="scene scene-things" id="things-scene" aria-labelledby="things-heading" hidden>
+    <div class="page spread">
+      <span class="page-no" aria-hidden="true">2</span>
+      <span class="coffee-ring" aria-hidden="true"></span>
+      <h2 class="hand spread-heading" id="things-heading" tabindex="-1" data-text="ourThings.heading"></h2>
+      <div class="spread-body">
+      <ul class="margin-notes" id="margin-notes"></ul>
+      <div class="snapshots" id="snapshots">
+        <figure class="print snap snap-a photo-slot" data-photo="PHOTO_02_CANDID" hidden>
+          <span class="tape tape-c" aria-hidden="true"></span>
+          <div class="print-img"></div>
+          <figcaption class="hand"></figcaption>
+        </figure>
+        <figure class="print snap snap-b photo-slot" data-photo="PHOTO_03_LITTLE_THING" hidden>
+          <span class="tape tape-d" aria-hidden="true"></span>
+          <div class="print-img"></div>
+          <figcaption class="hand"></figcaption>
+        </figure>
+      </div>
+      </div>
+      <div class="page-foot">
+        <button class="back-link" type="button" data-goto="first-scene">Back</button>
+        <button class="next-link" type="button" data-goto="year-scene" data-text="ourThings.next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 2b: THE MONTHS AFTER (list lives in content.js -> year.moments) ============== -->
+  <section class="scene scene-year" id="year-scene" aria-labelledby="year-heading" hidden>
+    <div class="page year-page">
+      <span class="page-no" aria-hidden="true">3</span>
+      <h2 class="hand spread-heading" id="year-heading" tabindex="-1" data-text="year.heading"></h2>
+      <ol class="moments" id="moments"></ol>
+      <div class="page-foot">
+        <button class="back-link" type="button" data-goto="things-scene">Back</button>
+        <button class="next-link" type="button" data-goto="corner-scene" data-text="year.next"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 3: THE PREETHI CORNER ============== -->
+  <section class="scene scene-corner" id="corner-scene" aria-labelledby="corner-heading" hidden>
+    <div class="page corner-page">
+      <span class="page-no" aria-hidden="true">4</span>
+      <h2 class="hand corner-heading" id="corner-heading" tabindex="-1" data-text="corner.heading"></h2>
+      <p class="lead" data-text="corner.lead"></p>
+
+      <div class="room" id="room" data-lit="false">
+        <svg class="room-art" viewBox="0 0 400 440" role="img" aria-labelledby="room-title room-desc">
+          <title id="room-title">A drawing of the corner</title>
+          <desc id="room-desc">An illustrated little room: a BART sign on the wall, a framed picture, a pile of extra pillows on the floor, a small heater, a hoodie slung over a chair, and DJ decks on a desk.</desc>
+          <defs>
+            <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9d7bc"/><stop offset="1" stop-color="#dcc39f"/>
+            </linearGradient>
+            <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#9c6e47"/>
+            </linearGradient>
+            <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3b3f6b"/><stop offset=".65" stop-color="#7b6a8f"/><stop offset="1" stop-color="#d69c84"/>
+            </linearGradient>
+            <radialGradient id="g-coil" cx=".5" cy=".5" r=".6">
+              <stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9481f"/>
+            </radialGradient>
+          </defs>
+          <g filter="url(#pencil)">
+            <!-- wall + floor -->
+            <rect x="0" y="0" width="400" height="300" fill="url(#g-wall)"/>
+            <path d="M0 300 H400 V440 H0 Z" fill="url(#g-floor)"/>
+            <g stroke="#7d5636" stroke-width="1" opacity=".45">
+              <path d="M0 330 H400 M0 366 H400 M0 404 H400"/>
+              <path d="M70 300 V330 M210 300 V330 M330 300 V330 M30 330 V366 M150 330 V366 M290 330 V366 M100 366 V404 M240 366 V404 M370 366 V404 M60 404 V440 M190 404 V440 M320 404 V440"/>
+            </g>
+            <path d="M0 300 H400" stroke="#6e4b30" stroke-width="3"/>
+            <!-- rug -->
+            <ellipse cx="150" cy="392" rx="140" ry="30" fill="#c96f5a" opacity=".85"/>
+            <ellipse cx="150" cy="392" rx="122" ry="23" fill="none" stroke="#f1d3b5" stroke-width="2" stroke-dasharray="5 6"/>
+
+            <!-- window -->
+            <g>
+              <rect x="26" y="34" width="112" height="120" rx="4" fill="url(#g-sky)" class="sky"/>
+              <circle cx="110" cy="62" r="9" fill="#f6e7c4" opacity=".9"/>
+              <g fill="#fff6dc" class="stars"><circle cx="46" cy="52" r="1.4"/><circle cx="72" cy="44" r="1"/><circle cx="90" cy="80" r="1.2"/><circle cx="56" cy="88" r=".9"/></g>
+              <path d="M30 150 L44 128 L54 136 L66 118 L80 132 L92 122 L108 140 L120 128 L134 150 Z" fill="#2c2b45" opacity=".75"/>
+              <rect x="26" y="34" width="112" height="120" rx="4" fill="none" stroke="#5b3f2a" stroke-width="5"/>
+              <path d="M82 34 V154 M26 94 H138" stroke="#5b3f2a" stroke-width="3"/>
+              <path d="M18 28 C30 70 22 120 30 166 L14 166 C8 120 12 70 10 28 Z" fill="#a5c3b4"/>
+              <path d="M146 28 C134 70 142 120 134 166 L150 166 C156 120 152 70 154 28 Z" fill="#a5c3b4"/>
+              <path d="M6 26 H158" stroke="#6e4b30" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <!-- BART-style sign -->
+            <g class="bart">
+              <rect x="226" y="38" width="150" height="66" rx="8" fill="#1d3c78"/>
+              <rect x="232" y="44" width="138" height="54" rx="5" fill="none" stroke="#f3f0e6" stroke-width="1.5" opacity=".55"/>
+              <circle cx="252" cy="62" r="11" fill="#f3f0e6"/>
+              <path d="M245 62 H259 M252 55 V69" stroke="#1d3c78" stroke-width="3"/>
+              <text x="270" y="71" fill="#f3f0e6" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="2">BART</text>
+              <rect x="238" y="80" width="126" height="13" rx="2" fill="#f3f0e6"/>
+              <text id="sign-name" x="301" y="90.5" text-anchor="middle" fill="#1d3c78" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.2"></text>
+              <path d="M262 38 V22 M340 38 V22" stroke="#5b4a3a" stroke-width="2"/>
+            </g>
+
+            <!-- picture frame (photo overlays it if supplied; otherwise a pencil lily) -->
+            <g>
+              <rect x="166" y="128" width="78" height="96" fill="#f8f0e0" stroke="#6e4b30" stroke-width="6"/>
+              <use href="#lily" x="183" y="138" width="44" height="80" color="#6b5d50"/>
+            </g>
+
+            <!-- chair with hoodie -->
+            <g class="chair">
+              <path d="M256 230 L262 150 L322 150 L326 230" fill="none" stroke="#6e4b30" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M258 182 H324" stroke="#6e4b30" stroke-width="5"/>
+              <path d="M246 236 H336 L332 252 H250 Z" fill="#8a5d3b"/>
+              <path d="M254 252 L248 330 M328 252 L334 330 M270 252 L268 312 M314 252 L316 312" stroke="#6e4b30" stroke-width="6" stroke-linecap="round"/>
+              <!-- hoodie -->
+              <path d="M266 148 C270 132 312 132 318 148 L326 196 C312 202 274 202 258 196 Z" fill="#7c8fa8"/>
+              <path d="M278 142 C284 128 302 128 308 142 C300 150 286 150 278 142 Z" fill="#62758e"/>
+              <path d="M258 196 C246 214 240 238 244 270 L258 268 C258 244 262 224 270 204 Z" fill="#7c8fa8"/>
+              <path d="M326 196 C336 214 340 236 338 262 L326 262 C324 240 322 222 316 204 Z" fill="#6d809a"/>
+              <path d="M288 150 L286 176 M298 150 L300 178" stroke="#e9e3d6" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M274 180 H312 L310 194 H276 Z" fill="#6d809a"/>
+              <path d="M244 270 h14 v6 h-14z M326 262 h12 v6 h-12z" fill="#62758e"/>
+            </g>
+
+            <!-- desk with DJ decks -->
+            <g class="desk">
+              <path d="M330 222 H400 V232 H330 Z" fill="#7a5233"/>
+              <path d="M338 232 V330 M396 232 V330" stroke="#6e4b30" stroke-width="6"/>
+              <rect x="330" y="200" width="70" height="24" rx="3" fill="#2e2b2f"/>
+              <circle cx="346" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="346" cy="211" r="2" fill="#d8d2c8"/>
+              <circle cx="386" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="386" cy="211" r="2" fill="#d8d2c8"/>
+              <rect x="360" y="203" width="12" height="17" rx="1.5" fill="#3a363d"/>
+              <g fill="#e9a35b"><circle cx="364" cy="207" r="1.3"/><circle cx="368" cy="207" r="1.3"/><circle cx="364" cy="212" r="1.3"/><circle cx="368" cy="212" r="1.3"/></g>
+              <path d="M362 216 H370" stroke="#d8d2c8" stroke-width="1.2"/>
+              <path d="M352 200 C352 186 378 186 378 200" fill="none" stroke="#2e2b2f" stroke-width="3"/>
+              <rect x="348" y="196" width="7" height="9" rx="3" fill="#2e2b2f"/><rect x="375" y="196" width="7" height="9" rx="3" fill="#2e2b2f"/>
+            </g>
+
+            <!-- pillow pile -->
+            <g class="pillows">
+              <path d="M10 360 C20 334 120 330 150 352 C152 372 26 380 10 360 Z" fill="#8a6b8e"/>
+              <rect x="18" y="306" width="74" height="50" rx="18" fill="#efc7a0" transform="rotate(-8 55 331)"/>
+              <rect x="70" y="312" width="70" height="46" rx="18" fill="#a9c1d3" transform="rotate(7 105 335)"/>
+              <rect x="40" y="276" width="62" height="42" rx="16" fill="#e7a7a0" transform="rotate(-14 71 297)"/>
+              <rect x="92" y="284" width="54" height="38" rx="15" fill="#f2e0b9" transform="rotate(10 119 303)"/>
+              <rect x="4" y="290" width="48" height="36" rx="14" fill="#c8d8b6" transform="rotate(4 28 308)"/>
+              <path d="M30 312 l6 -4 M96 330 l8 2 M58 290 l6 -2" stroke="#7d5f50" stroke-width="1" opacity=".5"/>
+            </g>
+
+            <!-- heater -->
+            <g class="heater">
+              <rect x="168" y="300" width="58" height="74" rx="10" fill="#d9d1c3" stroke="#7d7064" stroke-width="2"/>
+              <rect x="176" y="310" width="42" height="40" rx="4" fill="#5d5650"/>
+              <g class="coils" stroke="#8a7f75" stroke-width="3" stroke-linecap="round">
+                <path d="M182 318 H212 M182 326 H212 M182 334 H212 M182 342 H212"/>
+              </g>
+              <circle cx="186" cy="362" r="4" fill="#7d7064"/>
+              <circle cx="208" cy="362" r="2.5" class="heater-led" fill="#6b625a"/>
+              <path d="M176 374 L172 382 M218 374 L222 382" stroke="#7d7064" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- coil glow lives outside the pencil filter so it stays soft -->
+          <rect class="coil-glow" x="176" y="310" width="42" height="40" rx="4" fill="url(#g-coil)"/>
+        </svg>
+
+        <figure class="room-photo photo-slot" data-photo="PHOTO_04_CORNER" hidden>
+          <div class="print-img"></div>
+        </figure>
+
+        <div class="dusk" aria-hidden="true"><span class="pool"></span></div>
+        <div class="warmth" aria-hidden="true"></div>
+
+        <div class="hotspots" id="hotspots" hidden>
+          <button type="button" class="hotspot hs-pillow" data-note="pillow" aria-expanded="false" aria-controls="tap-note"></button>
+          <button type="button" class="hotspot hs-hoodie" data-note="hoodie" aria-expanded="false" aria-controls="tap-note"></button>
+          <button type="button" class="hotspot hs-decks" data-note="decks" aria-expanded="false" aria-controls="tap-note"></button>
+        </div>
+      </div>
+
+      <div class="corner-controls">
+        <button class="btn btn-heater" id="heater" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-1-.5-2-.5-2 2 1.5 3.5 3.5 3.5 6a5 5 0 0 1-10 0c0-4 4-6 5-11z" fill="currentColor"/></svg>
+          <span data-text="corner.heaterButton"></span>
+        </button>
+        <a class="text-link" href="#letter-scene" data-goto="letter-scene" data-text="corner.skipLink"></a>
+      </div>
+
+      <div class="after-heat" id="after-heat" hidden>
+        <p class="tap-hint hand" data-text="corner.tapHint"></p>
+        <div class="tap-note" id="tap-note" role="status" aria-live="polite"></div>
+
+        <figure class="her-words" id="her-words">
+          <span class="tape tape-e" aria-hidden="true"></span>
+          <figcaption class="slip-label" data-text="corner.herWordsLabel"></figcaption>
+          <blockquote class="her-text" data-text="corner.herWords"></blockquote>
+          <p class="hand her-reply" data-text="corner.herWordsReply"></p>
+        </figure>
+
+        <button class="btn btn-letter" type="button" data-goto="letter-scene" data-text="corner.letterButton"></button>
+      </div>
+
+      <div class="page-foot">
+        <button class="back-link" type="button" data-goto="year-scene">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 4: THE LETTER ============== -->
+  <section class="scene scene-letter" id="letter-scene" aria-labelledby="letter-heading" hidden>
+    <div class="desk-surface">
+      <h2 class="visually-hidden" id="letter-heading" tabindex="-1">The letter</h2>
+      <div class="envelope-wrap" id="envelope-wrap">
+        <div class="envelope" id="envelope" data-open="false">
+          <div class="env-back"></div>
+          <div class="env-letter-peek"></div>
+          <div class="env-front">
+            <span class="hand env-label" data-text="letter.envelopeLabel"></span>
+          </div>
+          <div class="env-flap"></div>
+          <span class="wax" aria-hidden="true">
+            <svg viewBox="0 0 120 220"><use href="#lily"/></svg>
+          </span>
+        </div>
+        <button class="btn" id="open-envelope" type="button" data-text="letter.openButton"></button>
+      </div>
+
+      <article class="letter" id="letter" hidden>
+        <figure class="print print-05 photo-slot" data-photo="PHOTO_05_RECENT_FAVORITE" hidden>
+          <span class="tape tape-f" aria-hidden="true"></span>
+          <div class="print-img"></div>
+          <figcaption class="hand"></figcaption>
+        </figure>
+        <div class="letter-paper">
+          <p class="greeting hand" id="letter-greeting" tabindex="-1" data-text="letter.greeting"></p>
+          <div class="letter-body" id="letter-body"></div>
+          <p class="closing hand"><span data-text="letter.closing"></span><br><span class="signature" data-text="letter.signature"></span></p>
+          <svg class="letter-lily" viewBox="0 0 120 220" aria-hidden="true"><use href="#lily"/></svg>
+        </div>
+
+        <div class="voice" id="voice" hidden>
+          <button class="btn btn-voice" id="voice-btn" type="button" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            <span id="voice-label"></span>
+          </button>
+          <div class="voice-bar" aria-hidden="true"><span id="voice-progress"></span></div>
+          <audio id="voice-audio" preload="none"></audio>
+        </div>
+
+        <div class="page-foot end-foot">
+          <button class="back-link" type="button" data-goto="first-scene" data-text="letter.startOver"></button>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="noscript">This little notebook needs JavaScript turned on.</p></noscript>
+</body>
+</html>

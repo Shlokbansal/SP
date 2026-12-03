@@ -1,0 +1,7 @@
+# Everything personal stays on this computer: copy, photos, audio, passphrase.
+/private/
+# Never commit a downloaded/exported bundle either
+*.zip
+node_modules/
+.DS_Store
+/preview-shots/
