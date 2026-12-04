@@ -5,3 +5,5 @@
 node_modules/
 .DS_Store
 /preview-shots/
+/.vercel-deploy/
+/.vercel/

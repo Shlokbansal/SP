@@ -42,7 +42,39 @@ Run `npm run check` after adding files. It tells you what will show, what will b
 
 The passphrase is checked on the server. Unlocking sets a signed, HttpOnly cookie that lasts 45 days, and changing the passphrase signs everyone out. The only public files are the neutral `share.png` and `icon.png`.
 
-## When you're ready to send (you do this; nothing here publishes)
+## Put it online with Vercel (your laptop doesn't need to stay on)
+
+You do this once, from your Mac. The passphrase is checked on Vercel's servers on every
+request, and the photos are uploaded straight to Vercel: they never go to GitHub.
+
+1. Install Node from https://nodejs.org (the LTS version) if `node -v` doesn't work in Terminal.
+2. In Terminal, go into this folder:
+   ```bash
+   cd ~/Downloads/preethi-corner
+   ```
+3. Set the passphrase and hint in `private/access.json`.
+4. Build once with a placeholder address:
+   ```bash
+   node scripts/build-vercel.js https://a-little-notebook.vercel.app
+   ```
+5. Deploy. The first time, it opens your browser to sign in to Vercel. Accept the defaults it asks
+   about, and name the project `a-little-notebook` (a neutral name: it shows in the link).
+   ```bash
+   cd .vercel-deploy && npx vercel@68.6.0 deploy --prod
+   ```
+6. It prints a `Production` address ending in `.vercel.app`. If it differs from the one in step 4,
+   build again with that address and deploy again, so the iMessage preview image works:
+   ```bash
+   cd .. && node scripts/build-vercel.js https://THE-ADDRESS-IT-PRINTED.vercel.app && cd .vercel-deploy && npx vercel@68.6.0 deploy --prod
+   ```
+   (Keep the `.vercel` folder it creates inside `.vercel-deploy`, or move it back after rebuilding, so it
+   deploys to the same project. If it asks to link to an existing project, choose `a-little-notebook`.)
+7. Open the address in a private window: you should see only the lock. Type the passphrase to check it.
+
+To change anything later (a caption, a photo, the passphrase), edit the files, then repeat step 6.
+Changing the passphrase signs everyone out.
+
+## Run it from your laptop instead (laptop must stay on)
 
 Any host that runs Node works. The simplest route is to keep it on your laptop and run a tunnel:
 
