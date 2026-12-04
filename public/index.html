@@ -144,106 +144,145 @@
       <div class="room" id="room" data-lit="false">
         <svg class="room-art" viewBox="0 0 400 440" role="img" aria-labelledby="room-title room-desc">
           <title id="room-title">A drawing of the corner</title>
-          <desc id="room-desc">An illustrated little room: a BART sign on the wall, a framed picture, a pile of extra pillows on the floor, a small heater, a hoodie slung over a chair, and DJ decks on a desk.</desc>
+          <desc id="room-desc">A drawing of my old room in SF: a tall window with gray curtains and row houses outside, a neon BART map on the wall, a floor lamp, an arched mirror, the bed with satin pillows, the DJ setup, crochet sunflowers on the sill, a small heater, and a black hoodie over the desk chair.</desc>
           <defs>
             <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#e9d7bc"/><stop offset="1" stop-color="#dcc39f"/>
+              <stop offset="0" stop-color="#ece0c4"/><stop offset="1" stop-color="#dfcfac"/>
             </linearGradient>
             <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#b98a5e"/><stop offset="1" stop-color="#9c6e47"/>
+              <stop offset="0" stop-color="#b3643a"/><stop offset="1" stop-color="#8f4826"/>
             </linearGradient>
             <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#3b3f6b"/><stop offset=".65" stop-color="#7b6a8f"/><stop offset="1" stop-color="#d69c84"/>
             </linearGradient>
+            <radialGradient id="g-lamp" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9a4a" stop-opacity=".3"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/>
+            </radialGradient>
             <radialGradient id="g-coil" cx=".5" cy=".5" r=".6">
               <stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d9481f"/>
             </radialGradient>
           </defs>
           <g filter="url(#pencil)">
             <!-- wall + floor -->
-            <rect x="0" y="0" width="400" height="300" fill="url(#g-wall)"/>
-            <path d="M0 300 H400 V440 H0 Z" fill="url(#g-floor)"/>
-            <g stroke="#7d5636" stroke-width="1" opacity=".45">
-              <path d="M0 330 H400 M0 366 H400 M0 404 H400"/>
-              <path d="M70 300 V330 M210 300 V330 M330 300 V330 M30 330 V366 M150 330 V366 M290 330 V366 M100 366 V404 M240 366 V404 M370 366 V404 M60 404 V440 M190 404 V440 M320 404 V440"/>
+            <rect x="0" y="0" width="400" height="292" fill="url(#g-wall)"/>
+            <path d="M0 292 H400 V440 H0 Z" fill="url(#g-floor)"/>
+            <g stroke="#6a3418" stroke-width="1" opacity=".4">
+              <path d="M0 318 H400 M0 350 H400 M0 388 H400 M0 424 H400"/>
+              <path d="M60 292 V318 M200 292 V318 M320 292 V318 M20 318 V350 M140 318 V350 M270 318 V350 M90 350 V388 M230 350 V388 M360 350 V388 M40 388 V424 M180 388 V424 M310 388 V424"/>
             </g>
-            <path d="M0 300 H400" stroke="#6e4b30" stroke-width="3"/>
-            <!-- rug -->
-            <ellipse cx="150" cy="392" rx="140" ry="30" fill="#c96f5a" opacity=".85"/>
-            <ellipse cx="150" cy="392" rx="122" ry="23" fill="none" stroke="#f1d3b5" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M0 292 H400" stroke="#e8dcc6" stroke-width="4"/>
 
-            <!-- window -->
+            <!-- the big window: SF row houses outside -->
             <g class="window">
-              <rect x="26" y="34" width="112" height="120" rx="4" fill="url(#g-sky)" class="sky"/>
-              <circle cx="110" cy="62" r="9" fill="#f6e7c4" opacity=".9"/>
-              <g fill="#fff6dc" class="stars"><circle cx="46" cy="52" r="1.4"/><circle cx="72" cy="44" r="1"/><circle cx="90" cy="80" r="1.2"/><circle cx="56" cy="88" r=".9"/></g>
-              <path d="M30 150 L44 128 L54 136 L66 118 L80 132 L92 122 L108 140 L120 128 L134 150 Z" fill="#2c2b45" opacity=".75"/>
-              <rect x="26" y="34" width="112" height="120" rx="4" fill="none" stroke="#5b3f2a" stroke-width="5"/>
-              <path d="M82 34 V154 M26 94 H138" stroke="#5b3f2a" stroke-width="3"/>
-              <path d="M18 28 C30 70 22 120 30 166 L14 166 C8 120 12 70 10 28 Z" fill="#a5c3b4"/>
-              <path d="M146 28 C134 70 142 120 134 166 L150 166 C156 120 152 70 154 28 Z" fill="#a5c3b4"/>
-              <path d="M6 26 H158" stroke="#6e4b30" stroke-width="4" stroke-linecap="round"/>
-            </g>
-
-            <!-- BART-style sign -->
-            <g class="bart">
-              <rect x="226" y="38" width="150" height="66" rx="8" fill="#1d3c78"/>
-              <rect x="232" y="44" width="138" height="54" rx="5" fill="none" stroke="#f3f0e6" stroke-width="1.5" opacity=".55"/>
-              <circle cx="252" cy="62" r="11" fill="#f3f0e6"/>
-              <path d="M245 62 H259 M252 55 V69" stroke="#1d3c78" stroke-width="3"/>
-              <text x="270" y="71" fill="#f3f0e6" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="2">BART</text>
-              <rect x="238" y="80" width="126" height="13" rx="2" fill="#f3f0e6"/>
-              <text id="sign-name" x="301" y="90.5" text-anchor="middle" fill="#1d3c78" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.2"></text>
-              <path d="M262 38 V22 M340 38 V22" stroke="#5b4a3a" stroke-width="2"/>
-            </g>
-
-            <!-- picture frame (photo overlays it if supplied; otherwise a pencil lily) -->
-            <g class="frame">
-              <rect x="166" y="128" width="78" height="96" fill="#f8f0e0" stroke="#6e4b30" stroke-width="6"/>
-              <use href="#lily" x="183" y="138" width="44" height="80" color="#6b5d50"/>
-            </g>
-
-            <!-- chair with hoodie -->
-            <g class="chair">
-              <path d="M256 230 L262 150 L322 150 L326 230" fill="none" stroke="#6e4b30" stroke-width="7" stroke-linejoin="round"/>
-              <path d="M258 182 H324" stroke="#6e4b30" stroke-width="5"/>
-              <path d="M246 236 H336 L332 252 H250 Z" fill="#8a5d3b"/>
-              <path d="M254 252 L248 330 M328 252 L334 330 M270 252 L268 312 M314 252 L316 312" stroke="#6e4b30" stroke-width="6" stroke-linecap="round"/>
-              <!-- hoodie (our black one) -->
-              <g class="hoodie">
-              <path d="M266 148 C270 132 312 132 318 148 L326 196 C312 202 274 202 258 196 Z" fill="#3a393f"/>
-              <path d="M278 142 C284 128 302 128 308 142 C300 150 286 150 278 142 Z" fill="#2b2a30"/>
-              <path d="M258 196 C246 214 240 238 244 270 L258 268 C258 244 262 224 270 204 Z" fill="#3a393f"/>
-              <path d="M326 196 C336 214 340 236 338 262 L326 262 C324 240 322 222 316 204 Z" fill="#323137"/>
-              <path d="M288 150 L286 176 M298 150 L300 178" stroke="#e9e3d6" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M274 180 H312 L310 194 H276 Z" fill="#323137"/>
-              <path d="M244 270 h14 v6 h-14z M326 262 h12 v6 h-12z" fill="#2b2a30"/>
+              <rect x="206" y="20" width="128" height="190" fill="#efe6d6"/>
+              <rect x="212" y="26" width="116" height="178" fill="url(#g-sky)" class="sky"/>
+              <circle cx="304" cy="46" r="7" fill="#f6e7c4" opacity=".9"/>
+              <g fill="#fff6dc" class="stars"><circle cx="226" cy="40" r="1.3"/><circle cx="252" cy="56" r="1"/><circle cx="278" cy="36" r="1.2"/><circle cx="318" cy="72" r=".9"/><circle cx="240" cy="80" r="1"/></g>
+              <rect x="212" y="122" width="40" height="82" fill="#9aa3b5"/>
+              <rect x="252" y="104" width="44" height="100" fill="#b9b4c4"/>
+              <rect x="296" y="128" width="32" height="76" fill="#8f9bb0"/>
+              <path d="M212 122 H252 M252 104 H296 M296 128 H328" stroke="#6f7486" stroke-width="2"/>
+              <g fill="#f3d9a4" stroke="#b3473a" stroke-width="1.6">
+                <rect x="220" y="134" width="9" height="13"/><rect x="236" y="134" width="9" height="13"/>
+                <rect x="220" y="164" width="9" height="13"/><rect x="236" y="164" width="9" height="13"/>
+                <rect x="260" y="116" width="10" height="14"/><rect x="278" y="116" width="10" height="14"/>
+                <rect x="260" y="146" width="10" height="14"/><rect x="278" y="146" width="10" height="14"/>
+                <rect x="304" y="140" width="8" height="12"/><rect x="304" y="170" width="8" height="12"/>
               </g>
+              <path d="M212 100 C250 108 290 96 328 104 M212 106 C250 114 290 102 328 110" stroke="#4a4652" stroke-width=".8" fill="none"/>
+              <rect x="212" y="110" width="116" height="5" fill="#efe6d6"/>
+              <rect x="200" y="206" width="140" height="8" fill="#e6dccb"/>
+            </g>
+            <!-- curtains -->
+            <path d="M186 14 H360" stroke="#8a8580" stroke-width="3" stroke-linecap="round"/>
+            <path d="M192 16 C200 80 196 170 206 262 L222 262 C214 170 222 80 218 16 Z" fill="#7f7d84"/>
+            <path d="M322 16 C326 80 318 170 330 262 L352 262 C344 170 352 80 348 16 Z" fill="#7f7d84"/>
+            <path d="M200 30 C204 110 202 190 210 256 M334 30 C334 110 330 190 338 256" stroke="#69676e" stroke-width="1.4" fill="none"/>
+
+            <!-- SFO poster -->
+            <rect x="358" y="66" width="28" height="40" fill="#f3ead8" stroke="#8b7b66" stroke-width="1"/>
+            <rect x="362" y="74" width="20" height="13" fill="#c9412f"/>
+            <text x="372" y="84" text-anchor="middle" fill="#f3ead8" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="7.5">SFO</text>
+            <path d="M362 94 H382 M362 99 H378" stroke="#8b7b66" stroke-width="1"/>
+
+            <!-- neon BART map + our little sign -->
+            <g class="bart">
+              <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M44 42 L62 72 L62 112 M62 72 L94 40 M62 92 L102 112" stroke="#d8392f"/>
+                <path d="M48 42 L66 72 L66 112 M66 72 L98 42 M66 90 L104 108" stroke="#f08a2c"/>
+                <path d="M52 42 L70 72 L70 112 M70 72 L102 44 M70 88 L106 104" stroke="#f2c52f"/>
+                <path d="M56 42 L74 72 L74 112 M74 72 L106 46 M74 86 L108 100" stroke="#3aa65a"/>
+                <path d="M60 42 L78 72 M78 72 L110 48" stroke="#3a7fd0"/>
+              </g>
+              <rect x="34" y="122" width="104" height="15" rx="2" fill="#f3f0e6" stroke="#1d3c78" stroke-width="1.5"/>
+              <text id="sign-name" x="86" y="132.5" text-anchor="middle" fill="#1d3c78" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="6.8" letter-spacing=".8"></text>
             </g>
 
-            <!-- desk with DJ decks -->
-            <g class="desk">
-              <path d="M330 222 H400 V232 H330 Z" fill="#7a5233"/>
-              <path d="M338 232 V330 M396 232 V330" stroke="#6e4b30" stroke-width="6"/>
-              <rect x="330" y="200" width="70" height="24" rx="3" fill="#2e2b2f"/>
-              <g class="platter"><circle cx="346" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="346" cy="211" r="2" fill="#d8d2c8"/><path d="M346 203.5 V206.5" stroke="#e9a35b" stroke-width="1.6" stroke-linecap="round"/></g>
-              <g class="platter"><circle cx="386" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="386" cy="211" r="2" fill="#d8d2c8"/><path d="M386 203.5 V206.5" stroke="#e9a35b" stroke-width="1.6" stroke-linecap="round"/></g>
-              <rect x="360" y="203" width="12" height="17" rx="1.5" fill="#3a363d"/>
-              <g fill="#e9a35b"><circle cx="364" cy="207" r="1.3"/><circle cx="368" cy="207" r="1.3"/><circle cx="364" cy="212" r="1.3"/><circle cx="368" cy="212" r="1.3"/></g>
-              <path d="M362 216 H370" stroke="#d8d2c8" stroke-width="1.2"/>
-              <path d="M352 200 C352 186 378 186 378 200" fill="none" stroke="#2e2b2f" stroke-width="3"/>
-              <rect x="348" y="196" width="7" height="9" rx="3" fill="#2e2b2f"/><rect x="375" y="196" width="7" height="9" rx="3" fill="#2e2b2f"/>
+            <!-- posters by the lamp -->
+            <rect x="116" y="54" width="22" height="28" fill="#efeae0" stroke="#7a7064" stroke-width="1"/>
+            <rect x="120" y="58" width="14" height="11" fill="#3b3a40"/>
+            <rect x="116" y="88" width="22" height="28" fill="#efeae0" stroke="#7a7064" stroke-width="1"/>
+            <rect x="120" y="92" width="14" height="11" fill="#55606e"/>
+
+            <!-- arched floor mirror -->
+            <path d="M158 290 V140 A18 18 0 0 1 194 140 V290 Z" fill="#e9e3d9" stroke="#2a2522" stroke-width="2.5"/>
+            <path d="M163 286 V142 A13 13 0 0 1 189 142 V286 Z" fill="#f4efe6"/>
+            <path d="M166 160 C170 150 176 148 180 152 L180 200 C174 196 168 196 166 200 Z" fill="#f0a77e" opacity=".3"/>
+
+            <!-- floor lamp (orange bowl up top, little yellow cup below) -->
+            <g class="lamp">
+              <path d="M150 62 V298" stroke="#2a2522" stroke-width="2.5"/>
+              <ellipse cx="150" cy="300" rx="13" ry="4" fill="#2a2522"/>
+              <path d="M128 54 H172 L158 68 H142 Z" fill="#e8743a" stroke="#9c4518" stroke-width="1"/>
+              <path d="M150 112 L160 104" stroke="#2a2522" stroke-width="2"/>
+              <path d="M153 94 H171 L166 108 H158 Z" fill="#f2b33d" stroke="#a8711a" stroke-width="1"/>
             </g>
 
-            <!-- pillow pile -->
+            <!-- shaggy rug -->
+            <ellipse cx="226" cy="402" rx="120" ry="26" fill="#ece2cf"/>
+            <ellipse cx="226" cy="402" rx="110" ry="21" fill="none" stroke="#d6c8ad" stroke-width="2" stroke-dasharray="2 4"/>
+
+            <!-- bed -->
+            <g class="bed">
+              <path d="M8 352 V374 M158 320 V346" stroke="#1b1a1d" stroke-width="4" stroke-linecap="round"/>
+              <path d="M0 318 L162 290 L162 316 L0 352 Z" fill="#1e3550"/>
+              <path d="M0 238 L118 224 L162 290 L0 318 Z" fill="#284a6e"/>
+              <path d="M30 262 C60 240 110 236 140 262 C152 280 140 296 120 300 C80 306 40 306 20 296 C8 286 14 270 30 262 Z" fill="#a9abb0"/>
+              <path d="M74 252 C102 244 128 250 146 272 C150 286 136 296 116 298 C98 290 82 276 74 252 Z" fill="#2c3560"/>
+              <path d="M88 258 L120 292 M102 254 L136 288 M80 270 L132 262 M86 284 L140 276" stroke="#c0484a" stroke-width="1.3" opacity=".85"/>
+              <path d="M94 256 L128 290 M82 277 L136 269" stroke="#f1ece2" stroke-width=".8" opacity=".7"/>
+            </g>
             <g class="pillows">
-              <path d="M10 360 C20 334 120 330 150 352 C152 372 26 380 10 360 Z" fill="#8a6b8e"/>
-              <rect x="18" y="306" width="74" height="50" rx="18" fill="#efc7a0" transform="rotate(-8 55 331)"/>
-              <rect x="70" y="312" width="70" height="46" rx="18" fill="#a9c1d3" transform="rotate(7 105 335)"/>
-              <rect x="40" y="276" width="62" height="42" rx="16" fill="#e7a7a0" transform="rotate(-14 71 297)"/>
-              <rect x="92" y="284" width="54" height="38" rx="15" fill="#f2e0b9" transform="rotate(10 119 303)"/>
-              <rect x="4" y="290" width="48" height="36" rx="14" fill="#c8d8b6" transform="rotate(4 28 308)"/>
-              <path d="M30 312 l6 -4 M96 330 l8 2 M58 290 l6 -2" stroke="#7d5f50" stroke-width="1" opacity=".5"/>
+              <rect x="4" y="220" width="52" height="22" rx="9" fill="#2a2d3a" transform="rotate(-4 30 231)"/>
+              <rect x="54" y="214" width="50" height="20" rx="9" fill="#3a4152" transform="rotate(-3 79 224)"/>
+              <rect x="6" y="242" width="58" height="28" rx="10" fill="#eef0f2" transform="rotate(-8 35 256)"/>
+              <rect x="30" y="262" width="64" height="28" rx="10" fill="#e1e3e8" transform="rotate(-4 62 276)"/>
+              <path d="M16 252 C30 246 44 246 54 250 M40 272 C56 268 70 268 84 272" stroke="#ffffff" stroke-width="2" opacity=".8" fill="none"/>
+            </g>
+
+            <!-- DJ bench under the window -->
+            <g class="desk">
+              <path d="M268 246 V300 M390 246 V300 M266 286 H392" stroke="#1f1d20" stroke-width="4"/>
+              <path d="M268 250 L300 296 M300 250 L268 296" stroke="#1f1d20" stroke-width="2"/>
+              <rect x="258" y="236" width="142" height="9" fill="#232125"/>
+              <rect x="270" y="220" width="94" height="16" rx="3" fill="#2e2b2f"/>
+              <g class="platter"><circle cx="288" cy="228" r="6.5" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="288" cy="228" r="1.6" fill="#d8d2c8"/><path d="M288 222.5 V224.5" stroke="#e9a35b" stroke-width="1.4" stroke-linecap="round"/></g>
+              <g class="platter"><circle cx="346" cy="228" r="6.5" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="346" cy="228" r="1.6" fill="#d8d2c8"/><path d="M346 222.5 V224.5" stroke="#e9a35b" stroke-width="1.4" stroke-linecap="round"/></g>
+              <g fill="#e9a35b"><circle cx="312" cy="225" r="1.2"/><circle cx="318" cy="225" r="1.2"/><circle cx="324" cy="225" r="1.2"/><circle cx="312" cy="231" r="1.2"/><circle cx="318" cy="231" r="1.2"/><circle cx="324" cy="231" r="1.2"/></g>
+              <path d="M326 220 C326 208 342 208 342 220" fill="none" stroke="#1b1a1d" stroke-width="2.5"/>
+              <rect x="370" y="196" width="20" height="40" rx="3" fill="#1b1a1d"/>
+              <circle cx="380" cy="222" r="5" fill="#2e2c31"/>
+            </g>
+
+            <!-- the sunflowers you gave me, on the sill -->
+            <g class="flowers">
+              <path d="M220 184 L250 184 L241 210 L229 210 Z" fill="#c9a571" stroke="#9c7a48" stroke-width="1"/>
+              <path d="M231 178 L233 196 M244 182 L240 196" stroke="#2f6b3a" stroke-width="2"/>
+              <g fill="#f4b740" stroke="#e0952a" stroke-width=".8">
+                <circle cx="230" cy="170" r="10"/><circle cx="246" cy="176" r="8.5"/>
+              </g>
+              <circle cx="230" cy="170" r="5" fill="#5a3418"/><circle cx="246" cy="176" r="4.2" fill="#5a3418"/>
+              <circle cx="237" cy="188" r="4.5" fill="#fbfaf6"/><circle cx="237" cy="188" r="1.4" fill="#e7b432"/>
             </g>
 
             <!-- heater -->
@@ -257,9 +296,31 @@
               <circle cx="208" cy="362" r="2.5" class="heater-led" fill="#6b625a"/>
               <path d="M176 374 L172 382 M218 374 L222 382" stroke="#7d7064" stroke-width="3" stroke-linecap="round"/>
             </g>
+
+            <!-- desk chair with our black hoodie over it -->
+            <g class="chair">
+              <rect x="300" y="396" width="92" height="16" rx="6" fill="#19181b"/>
+              <path d="M346 412 V440" stroke="#19181b" stroke-width="6"/>
+              <rect x="306" y="300" width="80" height="100" rx="18" fill="#1d1c20"/>
+              <g class="hoodie">
+                <path d="M300 318 C302 300 390 300 392 318 L394 372 C380 380 312 380 298 372 Z" fill="#3a393f"/>
+                <path d="M326 306 C330 290 362 290 366 306 C356 314 336 314 326 306 Z" fill="#2b2a30"/>
+                <path d="M340 312 L338 336 M352 312 L354 338" stroke="#e9e3d6" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M322 346 H370 L367 362 H325 Z" fill="#323137"/>
+                <path d="M298 340 C290 360 290 390 294 420 L306 420 C304 392 304 366 308 346 Z" fill="#3a393f"/>
+                <path d="M394 340 C402 360 402 390 398 420 L386 420 C388 392 388 366 384 346 Z" fill="#323137"/>
+              </g>
+            </g>
           </g>
           <!-- coil glow lives outside the pencil filter so it stays soft -->
           <rect class="coil-glow" x="176" y="310" width="42" height="40" rx="4" fill="url(#g-coil)"/>
+          <!-- lamp + neon glow, also outside the filter -->
+          <circle class="lamp-glow" cx="150" cy="58" r="46" fill="url(#g-lamp)"/>
+          <circle class="lamp-glow" cx="162" cy="102" r="26" fill="url(#g-lamp)"/>
+          <g class="neon-glow" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".3">
+            <path d="M44 42 L62 72 L62 112 M62 72 L94 40 M62 92 L102 112" stroke="#ff5a3c"/>
+            <path d="M56 42 L74 72 L74 112 M74 72 L106 46 M74 86 L108 100" stroke="#5fd17f"/>
+          </g>
         </svg>
 
         <figure class="room-photo photo-slot" data-photo="PHOTO_04_CORNER" hidden>
@@ -273,7 +334,7 @@
         <div class="pieces" id="pieces">
           <button type="button" class="piece pc-window" data-note="window" aria-controls="tap-note" hidden></button>
           <button type="button" class="piece pc-bart"   data-note="bart"   aria-controls="tap-note" hidden></button>
-          <button type="button" class="piece pc-frame"  data-note="frame"  aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-flowers" data-note="flowers"  aria-controls="tap-note" hidden></button>
           <button type="button" class="piece pc-hoodie" data-note="hoodie" aria-controls="tap-note" hidden></button>
           <button type="button" class="piece pc-decks"  data-note="decks"  aria-controls="tap-note" hidden></button>
           <button type="button" class="piece pc-pillow" data-note="pillow" aria-controls="tap-note" hidden></button>

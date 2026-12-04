@@ -154,6 +154,9 @@
       if (!shown) { drop(wrap); if (!hasWords) drop(li); }
       else {
         if (shown === 1) wrap.classList.remove('multi');
+        // a leftover photo on its own row sits centred (strips and videos take a full row anyway)
+        var regular = [].filter.call(wrap.children, function (f) { return !f.classList.contains('is-video') && !f.classList.contains('is-strip'); });
+        if (shown > 1 && regular.length % 2) regular[regular.length - 1].classList.add('is-lone');
         drop($('.moment-doodle', li));
       }
     }

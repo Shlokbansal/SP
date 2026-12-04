@@ -96,7 +96,7 @@ window.PREETHI_CORNER = {
       pillow: { label: "[label]", text: "[text]" },
       hoodie: { label: "[label]", text: "[text]", photo: "", photoAlt: "" },
       decks:  { label: "[label]", text: "[text]" },
-      frame:  { label: "[label]", text: "[text]" },
+      flowers: { label: "[label]", text: "[text]", photo: "", photoAlt: "" },
       window: { label: "[label]", text: "[text]" }
     },
     allFound: "[allFound]",

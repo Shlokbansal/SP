@@ -321,7 +321,7 @@ img { display: block; max-width: 100%; }
 
 .room-photo {
   position: absolute; margin: 0;
-  left: 42.25%; top: 29.8%; width: 18%; height: 20.45%;
+  left: 40.75%; top: 32.3%; width: 6.5%; height: 32.7%;
   overflow: hidden; opacity: 0; transition: opacity 1s ease 1.2s;
 }
 .room-photo .print-img { width: 100%; height: 100%; aspect-ratio: auto; }
@@ -379,28 +379,28 @@ img { display: block; max-width: 100%; }
 }
 .pc-heater::after { animation-delay: .2s !important; } .pc-bart::after { animation-delay: .4s !important; }
 .pc-pillow::after { animation-delay: .6s !important; } .pc-decks::after { animation-delay: .8s !important; }
-.pc-frame::after { animation-delay: 1s !important; } .pc-window::after { animation-delay: 1.2s !important; }
+.pc-flowers::after { animation-delay: 1s !important; } .pc-window::after { animation-delay: 1.2s !important; }
 @keyframes nudge { 0%, 100% { transform: scale(.8); opacity: .75; } 50% { transform: scale(1.15); opacity: 1; } }
-.pc-window { left: 1.5%;  top: 5.9%;  width: 38%;   height: 31.8%; }
-.pc-bart   { left: 56.5%; top: 5%;    width: 37.5%; height: 18.6%; }
-.pc-frame  { left: 40.75%;top: 28.4%; width: 21%;   height: 23.2%; }
-.pc-hoodie { left: 60%;   top: 29.5%; width: 22%;   height: 34%; }
-.pc-decks  { left: 82%;   top: 40.5%; width: 18%;   height: 14%; }
-.pc-pillow { left: 1%;    top: 61.4%; width: 36.5%; height: 25%; }
-.pc-heater { left: 41%;   top: 67.2%; width: 16%;   height: 20.5%; }
+.pc-window  { left: 51.5%; top: 4.5%;  width: 32%;   height: 29.5%; }
+.pc-bart    { left: 7.5%;  top: 8%;    width: 28%;   height: 23.5%; }
+.pc-flowers { left: 53.5%; top: 35.5%; width: 12%;   height: 13.2%; }
+.pc-decks   { left: 65.5%; top: 43.6%; width: 34.5%; height: 12.4%; }
+.pc-pillow  { left: 0;     top: 48.2%; width: 37.5%; height: 24.5%; }
+.pc-heater  { left: 42%;   top: 68.2%; width: 14.5%; height: 16.8%; }
+.pc-hoodie  { left: 72.5%; top: 66%;   width: 27.5%; height: 32%; }
 /* before the heater is on, the heater itself hints that it can be tapped */
 .room[data-lit="false"] .pc-heater { box-shadow: inset 0 0 0 2px rgba(255, 238, 200, .7); animation: nudge-box 2.2s ease-in-out infinite; }
 @keyframes nudge-box { 0%, 100% { box-shadow: inset 0 0 0 2px rgba(255, 238, 200, .25); } 50% { box-shadow: inset 0 0 0 2px rgba(255, 238, 200, .9); } }
 
 /* what each piece does when tapped */
-.room-art .window, .room-art .bart, .room-art .frame, .room-art .hoodie, .room-art .pillows, .room-art .heater, .room-art .platter {
+.room-art .window, .room-art .bart, .room-art .flowers, .room-art .hoodie, .room-art .pillows, .room-art .heater, .room-art .platter {
   transform-box: fill-box; transform-origin: 50% 50%;
 }
 .room-art .bart { transform-origin: 50% 0%; }
 .room-art .hoodie { transform-origin: 50% 0%; }
 .room-art .pillows { transform-origin: 50% 100%; }
 .room[data-active="bart"]   .bart    { animation: swing 1.1s ease-in-out; }
-.room[data-active="frame"]  .frame   { animation: tilt .9s ease-in-out; }
+.room[data-active="flowers"] .flowers { animation: tilt .9s ease-in-out; transform-origin: 50% 100%; }
 .room[data-active="hoodie"] .hoodie  { animation: sway 1s ease-in-out; }
 .room[data-active="pillow"] .pillows { animation: squish .8s ease-in-out; }
 .room[data-active="heater"] .heater  { animation: hop .6s ease-in-out; }
@@ -555,9 +555,15 @@ img { display: block; max-width: 100%; }
 .moment-photos .print figcaption { font-size: 1.3rem; line-height: 1.1; padding-top: 6px; text-align: center; }
 
 /* an odd photo left over at the end of a grid sits centred instead of hanging left */
-.moment .moment-photos.multi .print:last-child:nth-child(odd):not(.is-video) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+.moment .moment-photos.multi .print.is-lone { grid-column: 1 / -1; width: 50%; justify-self: center; }
+/* photobooth strips get their own row, full height */
+.moment .moment-photos.multi .print.is-strip { grid-column: 1 / -1; width: 44%; justify-self: center; transform: rotate(-2deg); }
 
-/* keep the hint dots off the lettering and the knobs */
-.pc-bart::after   { left: 93% !important; top: 18% !important; }
-.pc-decks::after  { top: 8% !important; }
-.pc-hoodie::after { top: 30% !important; }
+
+/* the lamp and the neon come on with the heater */
+.lamp-glow, .neon-glow { opacity: 0; transition: opacity 1.4s ease .5s; pointer-events: none; }
+.room[data-lit="true"] .lamp-glow { opacity: 1; }
+.room[data-lit="true"] .neon-glow { opacity: .45; }
+.pc-bart::after { left: 30% !important; top: 30% !important; }
+.pc-decks::after { left: 34% !important; top: 30% !important; }
+.pc-hoodie::after { top: 26% !important; }
