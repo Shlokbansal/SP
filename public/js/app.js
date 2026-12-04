@@ -306,6 +306,9 @@
     setTimeout(function () {
       revealPieces();
       $('#after-heat').hidden = false;
+      // switching the heater on counts as finding it, and shows its note
+      var hp = pieces.filter(function (b) { return b.getAttribute('data-note') === 'heater'; })[0];
+      if (hp) hp.click();
       $('.corner-page').classList.add('room-lit-done');
     }, wait(1900));
   });
