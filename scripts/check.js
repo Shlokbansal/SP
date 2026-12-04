@@ -87,6 +87,7 @@ else {
     else out('  ✓  passphrase set');
   } catch (e) { warn('private/access.json is not valid JSON'); }
 }
+((C.firstPage || {}).strips || []).forEach((s) => { if (s && s.file) momentFiles.push(s.file); });
 Object.values(((C.corner || {}).tapNotes) || {}).forEach((n) => { if (n && n.photo) momentFiles.push(n.photo); });
 const extra = present.filter((p) => !slots.some((k) => (C.photos[k] || {}).file === p) && !momentFiles.includes(p) && p !== v.file && !/^README/i.test(p));
 if (extra.length) out('\n  (unused files in assets: ' + extra.join(', ') + ')');

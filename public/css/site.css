@@ -567,3 +567,17 @@ img { display: block; max-width: 100%; }
 .pc-bart::after { left: 30% !important; top: 30% !important; }
 .pc-decks::after { left: 34% !important; top: 30% !important; }
 .pc-hoodie::after { top: 26% !important; }
+
+/* first page: the row of photobooth strips under the first one */
+.strip-row { margin-top: 26px; }
+.strip-row-label { margin: 0 0 6px; font-size: 1.45rem; color: var(--pencil); }
+.strip-row-label:empty { display: none; }
+.strips { display: flex; justify-content: center; align-items: flex-start; gap: 4%; }
+.strip-print { width: 30%; margin: 0; padding: 5px 5px 4px; }
+.strip-print .print-img { aspect-ratio: auto; }
+.strip-print img { display: block; width: 100%; height: auto; }
+.strip-print:nth-child(1) { transform: rotate(-4deg); }
+.strip-print:nth-child(2) { transform: rotate(2deg) translateY(14px); }
+.strip-print:nth-child(3) { transform: rotate(-1.5deg) translateY(4px); }
+.strip-print .tape { width: 46px; height: 18px; }
+.strip-print figcaption { font-size: 1.1rem; line-height: 1.05; text-align: center; padding-top: 5px; }
