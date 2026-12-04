@@ -139,6 +139,9 @@
     if (has(m.label)) {
       var lab = document.createElement('p'); lab.className = 'moment-label'; lab.textContent = m.label; li.appendChild(lab);
     }
+    if (has(m.text)) {
+      var t = document.createElement('p'); t.className = 'moment-text'; t.textContent = m.text; li.appendChild(t);
+    }
     var wrap = null, pending = photos.length, shown = 0;
     if (photos.length) {
       wrap = document.createElement('div');
@@ -149,7 +152,10 @@
       if (ok) shown++;
       if (--pending > 0) return;
       if (!shown) { drop(wrap); if (!hasWords) drop(li); }
-      else if (shown === 1) wrap.classList.remove('multi');
+      else {
+        if (shown === 1) wrap.classList.remove('multi');
+        drop($('.moment-doodle', li));
+      }
     }
     photos.forEach(function (p, idx) {
       var fig = document.createElement('figure');
@@ -196,9 +202,6 @@
     });
     if (doodle) {
       li.insertAdjacentHTML('beforeend', '<svg class="moment-doodle" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">' + doodle + '</g></svg>');
-    }
-    if (has(m.text)) {
-      var t = document.createElement('p'); t.className = 'moment-text'; t.textContent = m.text; li.appendChild(t);
     }
     momentsEl.appendChild(li);
   });
@@ -298,31 +301,65 @@
     var label = $('span', heater);
     if (C.corner && has(C.corner.heaterOnLabel)) label.textContent = C.corner.heaterOnLabel;
     setTimeout(function () {
-      $('#hotspots').hidden = false;
+      revealPieces();
       $('#after-heat').hidden = false;
       $('.corner-page').classList.add('room-lit-done');
     }, wait(1900));
   });
 
-  $$('.hotspot').forEach(function (btn) {
+  /* every piece of the room opens a little note once the heater is on */
+  var notes = (C.corner && C.corner.tapNotes) || {};
+  var pieces = $$('.piece').filter(function (btn) {
     var key = btn.getAttribute('data-note');
-    var n = C.corner && C.corner.tapNotes && C.corner.tapNotes[key];
-    if (!n || !has(n.text)) { btn.remove(); return; }
+    var n = notes[key];
+    if (key === 'heater') return true;          // the heater always works (it switches the room on)
+    if (!n || !has(n.text)) { btn.remove(); return false; }
+    return true;
+  });
+  var foundCount = $('#found-count');
+  var activeTimer;
+  pieces.forEach(function (btn) {
+    var key = btn.getAttribute('data-note');
+    var n = notes[key] || {};
     btn.setAttribute('aria-label', n.label || key);
+    btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      $$('.hotspot').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      if (room.getAttribute('data-lit') !== 'true') {
+        if (key === 'heater') heater.click();
+        return;
+      }
+      if (!has(n.text)) return;
+      // wiggle the drawing
+      room.removeAttribute('data-active');
+      void room.offsetWidth;
+      room.setAttribute('data-active', key);
+      clearTimeout(activeTimer);
+      activeTimer = setTimeout(function () { room.removeAttribute('data-active'); }, 3000);
+
+      pieces.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('data-found', '');
       tapNote.textContent = '';
-      if (open) return;
-      btn.setAttribute('aria-expanded', 'true');
-      var b = document.createElement('b');
-      b.textContent = n.label || key;
-      var s = document.createElement('span');
-      s.textContent = n.text;
-      tapNote.appendChild(b);
-      tapNote.appendChild(s);
+      if (has(n.photo)) {
+        var fig = document.createElement('span'); fig.className = 'note-print';
+        var im = new Image(); im.alt = has(n.photoAlt) ? n.photoAlt : '';
+        im.onload = function () { fig.appendChild(im); tapNote.insertBefore(fig, tapNote.firstChild); };
+        im.src = ASSETS + encodeURIComponent(n.photo.trim());
+      }
+      var lb = document.createElement('b'); lb.textContent = n.label || key;
+      var s = document.createElement('span'); s.textContent = n.text;
+      tapNote.appendChild(lb); tapNote.appendChild(s);
+
+      var found = pieces.filter(function (b) { return b.hasAttribute('data-found'); }).length;
+      var total = pieces.filter(function (b) { return has((notes[b.getAttribute('data-note')] || {}).text); }).length;
+      foundCount.textContent = found + ' of ' + total + ' found';
+      if (found === total && has(C.corner.allFound)) {
+        var done = document.createElement('span'); done.className = 'all-found'; done.textContent = C.corner.allFound;
+        tapNote.appendChild(done);
+      }
     });
   });
+  function revealPieces() { pieces.forEach(function (b) { b.hidden = false; }); }
 
   /* ---------- Scene 4: envelope + letter ---------- */
   var envelope = $('#envelope');

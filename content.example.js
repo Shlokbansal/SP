@@ -91,10 +91,15 @@ window.PREETHI_CORNER = {
     skipLink: "[skipLink]",
     tapHint: "[tapHint]",
     tapNotes: {
+      heater: { label: "[label]", text: "[text]" },
+      bart:   { label: "[label]", text: "[text]" },
       pillow: { label: "[label]", text: "[text]" },
-      hoodie: { label: "[label]",  text: "[text]" },
-      decks:  { label: "[label]", text: "[text]" }
+      hoodie: { label: "[label]", text: "[text]", photo: "", photoAlt: "" },
+      decks:  { label: "[label]", text: "[text]" },
+      frame:  { label: "[label]", text: "[text]" },
+      window: { label: "[label]", text: "[text]" }
     },
+    allFound: "[allFound]",
     herWordsLabel: "[herWordsLabel]",
     herWords: "[herWords]",
     // optional one-line reply under her words, in your handwriting ("" = none)

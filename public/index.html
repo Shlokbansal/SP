@@ -173,7 +173,7 @@
             <ellipse cx="150" cy="392" rx="122" ry="23" fill="none" stroke="#f1d3b5" stroke-width="2" stroke-dasharray="5 6"/>
 
             <!-- window -->
-            <g>
+            <g class="window">
               <rect x="26" y="34" width="112" height="120" rx="4" fill="url(#g-sky)" class="sky"/>
               <circle cx="110" cy="62" r="9" fill="#f6e7c4" opacity=".9"/>
               <g fill="#fff6dc" class="stars"><circle cx="46" cy="52" r="1.4"/><circle cx="72" cy="44" r="1"/><circle cx="90" cy="80" r="1.2"/><circle cx="56" cy="88" r=".9"/></g>
@@ -198,7 +198,7 @@
             </g>
 
             <!-- picture frame (photo overlays it if supplied; otherwise a pencil lily) -->
-            <g>
+            <g class="frame">
               <rect x="166" y="128" width="78" height="96" fill="#f8f0e0" stroke="#6e4b30" stroke-width="6"/>
               <use href="#lily" x="183" y="138" width="44" height="80" color="#6b5d50"/>
             </g>
@@ -209,14 +209,16 @@
               <path d="M258 182 H324" stroke="#6e4b30" stroke-width="5"/>
               <path d="M246 236 H336 L332 252 H250 Z" fill="#8a5d3b"/>
               <path d="M254 252 L248 330 M328 252 L334 330 M270 252 L268 312 M314 252 L316 312" stroke="#6e4b30" stroke-width="6" stroke-linecap="round"/>
-              <!-- hoodie -->
-              <path d="M266 148 C270 132 312 132 318 148 L326 196 C312 202 274 202 258 196 Z" fill="#7c8fa8"/>
-              <path d="M278 142 C284 128 302 128 308 142 C300 150 286 150 278 142 Z" fill="#62758e"/>
-              <path d="M258 196 C246 214 240 238 244 270 L258 268 C258 244 262 224 270 204 Z" fill="#7c8fa8"/>
-              <path d="M326 196 C336 214 340 236 338 262 L326 262 C324 240 322 222 316 204 Z" fill="#6d809a"/>
+              <!-- hoodie (our black one) -->
+              <g class="hoodie">
+              <path d="M266 148 C270 132 312 132 318 148 L326 196 C312 202 274 202 258 196 Z" fill="#3a393f"/>
+              <path d="M278 142 C284 128 302 128 308 142 C300 150 286 150 278 142 Z" fill="#2b2a30"/>
+              <path d="M258 196 C246 214 240 238 244 270 L258 268 C258 244 262 224 270 204 Z" fill="#3a393f"/>
+              <path d="M326 196 C336 214 340 236 338 262 L326 262 C324 240 322 222 316 204 Z" fill="#323137"/>
               <path d="M288 150 L286 176 M298 150 L300 178" stroke="#e9e3d6" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M274 180 H312 L310 194 H276 Z" fill="#6d809a"/>
-              <path d="M244 270 h14 v6 h-14z M326 262 h12 v6 h-12z" fill="#62758e"/>
+              <path d="M274 180 H312 L310 194 H276 Z" fill="#323137"/>
+              <path d="M244 270 h14 v6 h-14z M326 262 h12 v6 h-12z" fill="#2b2a30"/>
+              </g>
             </g>
 
             <!-- desk with DJ decks -->
@@ -224,8 +226,8 @@
               <path d="M330 222 H400 V232 H330 Z" fill="#7a5233"/>
               <path d="M338 232 V330 M396 232 V330" stroke="#6e4b30" stroke-width="6"/>
               <rect x="330" y="200" width="70" height="24" rx="3" fill="#2e2b2f"/>
-              <circle cx="346" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="346" cy="211" r="2" fill="#d8d2c8"/>
-              <circle cx="386" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="386" cy="211" r="2" fill="#d8d2c8"/>
+              <g class="platter"><circle cx="346" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="346" cy="211" r="2" fill="#d8d2c8"/><path d="M346 203.5 V206.5" stroke="#e9a35b" stroke-width="1.6" stroke-linecap="round"/></g>
+              <g class="platter"><circle cx="386" cy="211" r="9" fill="#4b4750" stroke="#8d8794" stroke-width="1"/><circle cx="386" cy="211" r="2" fill="#d8d2c8"/><path d="M386 203.5 V206.5" stroke="#e9a35b" stroke-width="1.6" stroke-linecap="round"/></g>
               <rect x="360" y="203" width="12" height="17" rx="1.5" fill="#3a363d"/>
               <g fill="#e9a35b"><circle cx="364" cy="207" r="1.3"/><circle cx="368" cy="207" r="1.3"/><circle cx="364" cy="212" r="1.3"/><circle cx="368" cy="212" r="1.3"/></g>
               <path d="M362 216 H370" stroke="#d8d2c8" stroke-width="1.2"/>
@@ -267,10 +269,15 @@
         <div class="dusk" aria-hidden="true"><span class="pool"></span></div>
         <div class="warmth" aria-hidden="true"></div>
 
-        <div class="hotspots" id="hotspots" hidden>
-          <button type="button" class="hotspot hs-pillow" data-note="pillow" aria-expanded="false" aria-controls="tap-note"></button>
-          <button type="button" class="hotspot hs-hoodie" data-note="hoodie" aria-expanded="false" aria-controls="tap-note"></button>
-          <button type="button" class="hotspot hs-decks" data-note="decks" aria-expanded="false" aria-controls="tap-note"></button>
+        <!-- every piece of the room is a button; only the heater works until it's switched on -->
+        <div class="pieces" id="pieces">
+          <button type="button" class="piece pc-window" data-note="window" aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-bart"   data-note="bart"   aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-frame"  data-note="frame"  aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-hoodie" data-note="hoodie" aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-decks"  data-note="decks"  aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-pillow" data-note="pillow" aria-controls="tap-note" hidden></button>
+          <button type="button" class="piece pc-heater" data-note="heater" aria-controls="tap-note"></button>
         </div>
       </div>
 
@@ -284,6 +291,7 @@
 
       <div class="after-heat" id="after-heat" hidden>
         <p class="tap-hint hand" data-text="corner.tapHint"></p>
+        <p class="found-count" id="found-count" aria-live="polite"></p>
         <div class="tap-note" id="tap-note" role="status" aria-live="polite"></div>
 
         <figure class="her-words" id="her-words">
