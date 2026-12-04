@@ -25,7 +25,7 @@ const browserOK = /\.(jpe?g|png|webp|avif|gif)$/i;
 
 out('\nASSET FOLDER: ' + assets + '\n');
 out('PHOTOS');
-const slots = ['PHOTO_01_EARLY_TOGETHER', 'PHOTO_02_CANDID', 'PHOTO_03_LITTLE_THING', 'PHOTO_04_CORNER', 'PHOTO_05_RECENT_FAVORITE'];
+const slots = ['PHOTO_01_EARLY_TOGETHER', 'PHOTO_02_CANDID', 'PHOTO_03_LITTLE_THING', 'PHOTO_04_CORNER', 'PHOTO_05_RECENT_FAVORITE', 'PHOTO_06_HALLOWEEN_STRIP'];
 for (const key of slots) {
   const cfg = (C.photos || {})[key];
   if (!cfg || !cfg.file) { out(`  –  ${key.padEnd(26)} not configured → hidden`); continue; }
@@ -87,7 +87,6 @@ else {
     else out('  ✓  passphrase set');
   } catch (e) { warn('private/access.json is not valid JSON'); }
 }
-((C.firstPage || {}).strips || []).forEach((s) => { if (s && s.file) momentFiles.push(s.file); });
 Object.values(((C.corner || {}).tapNotes) || {}).forEach((n) => { if (n && n.photo) momentFiles.push(n.photo); });
 const extra = present.filter((p) => !slots.some((k) => (C.photos[k] || {}).file === p) && !momentFiles.includes(p) && p !== v.file && !/^README/i.test(p));
 if (extra.length) out('\n  (unused files in assets: ' + extra.join(', ') + ')');

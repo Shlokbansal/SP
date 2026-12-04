@@ -568,16 +568,36 @@ img { display: block; max-width: 100%; }
 .pc-decks::after { left: 34% !important; top: 30% !important; }
 .pc-hoodie::after { top: 26% !important; }
 
-/* first page: the row of photobooth strips under the first one */
-.strip-row { margin-top: 26px; }
-.strip-row-label { margin: 0 0 6px; font-size: 1.45rem; color: var(--pencil); }
-.strip-row-label:empty { display: none; }
-.strips { display: flex; justify-content: center; align-items: flex-start; gap: 4%; }
-.strip-print { width: 30%; margin: 0; padding: 5px 5px 4px; }
-.strip-print .print-img { aspect-ratio: auto; }
-.strip-print img { display: block; width: 100%; height: auto; }
-.strip-print:nth-child(1) { transform: rotate(-4deg); }
-.strip-print:nth-child(2) { transform: rotate(2deg) translateY(14px); }
-.strip-print:nth-child(3) { transform: rotate(-1.5deg) translateY(4px); }
-.strip-print .tape { width: 46px; height: 18px; }
-.strip-print figcaption { font-size: 1.1rem; line-height: 1.05; text-align: center; padding-top: 5px; }
+/* first page: the two Comet Club strips side by side, with doodles around them */
+.first-page .entry { position: relative; grid-template-columns: 1fr 1fr; column-gap: 6%; }
+.first-page .note-slip, .first-page .annotation { grid-column: 1 / -1; }
+.first-page .print-01 { grid-column: 2; grid-row: 3; }
+.first-page .print-02 { grid-column: 1; grid-row: 3; transform: rotate(-3deg); margin-top: 64px; }
+.first-page .print-01.is-strip, .first-page .print-02.is-strip { width: 92%; justify-self: center; }
+.first-page .entry:not(:has(.print-02:not([hidden]))) .print-01 { grid-column: 1 / -1; }
+.first-page .entry:not(:has(.print-02:not([hidden]))) .print-01.is-strip { width: 46%; justify-self: end; }
+.fp-doodle { position: absolute; pointer-events: none; fill: none; stroke: var(--pencil); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--pencil); opacity: .85; }
+.fp-doodle .dd-fill { fill: #e7a09a; }
+.fp-doodle .dd-petals { fill: #edc15a; }
+.fp-doodle .dd-seed { fill: #7a5636; }
+.fp-doodle .dd-leaf { fill: #a7b27c; }
+.fp-doodle .dd-paper { fill: #fbf3e2; }
+.fp-doodle text { fill: var(--pencil); stroke: none; font: 700 15px/1 var(--hand); letter-spacing: .08em; }
+.dd-hearts { width: 50px; left: 10%; top: 222px; transform: rotate(-8deg); }
+.dd-sparkles { width: 34px; left: 44%; top: 268px; }
+.dd-ticket { display: none; width: 92px; transform: rotate(-8deg); }
+.dd-sunflower { width: 46px; left: 41%; bottom: 30px; transform: rotate(-4deg); }
+@media (min-width: 760px) {
+  .first-page .entry { grid-template-columns: 1.15fr .85fr; column-gap: 24px; }
+  .first-page .note-slip, .first-page .annotation { grid-column: 1; }
+  .first-page .print-01 { grid-column: 2; grid-row: 1 / span 3; }
+  .first-page .print-01.is-strip { width: 100%; }
+  .first-page .print-02 { grid-column: 1; grid-row: 3; margin-top: 18px; }
+  .first-page .print-02.is-strip { width: 46%; justify-self: center; }
+  .first-page .entry:not(:has(.print-02:not([hidden]))) .print-01 { grid-column: 2; }
+  .first-page .entry:not(:has(.print-02:not([hidden]))) .print-01.is-strip { width: 100%; }
+  .dd-hearts { width: 70px; left: 47%; top: 120px; transform: rotate(8deg); }
+  .dd-sparkles { width: 44px; left: 4%; top: 330px; }
+  .dd-ticket { display: block; width: 130px; left: 2%; bottom: 120px; }
+  .dd-sunflower { width: 70px; left: 46%; bottom: 40px; }
+}

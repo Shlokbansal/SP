@@ -67,8 +67,6 @@ window.PREETHI_CORNER = {
     noteLabel: "[noteLabel]",
     noteExcerpt: "[noteExcerpt]",
     annotation: "[annotation]",
-    stripsLabel: "",
-    strips: [ /* { file: "", caption: "", alt: "" } */ ],
     next: "[next]"
   },
 

@@ -85,12 +85,43 @@
           <div class="print-img"></div>
           <figcaption class="hand"></figcaption>
         </figure>
+        <figure class="print print-02 photo-slot" data-photo="PHOTO_06_HALLOWEEN_STRIP" hidden>
+          <span class="tape tape-c" aria-hidden="true"></span>
+          <div class="print-img"></div>
+          <figcaption class="hand"></figcaption>
+        </figure>
         <svg class="margin-lily" viewBox="0 0 120 220" aria-hidden="true"><use href="#lily"/></svg>
-      </div>
-      <!-- the photobooth strips since (list lives in content.js -> firstPage.strips) -->
-      <div class="strip-row" id="strip-row" hidden>
-        <p class="hand strip-row-label" data-text="firstPage.stripsLabel"></p>
-        <div class="strips" id="strips"></div>
+        <!-- little pencil doodles in the margins -->
+        <svg class="fp-doodle dd-hearts" viewBox="0 0 70 56" aria-hidden="true">
+          <path d="M26 50 C8 37 3 27 8 19 C12 13 21 14 26 21 C31 14 40 13 44 19 C49 27 44 37 26 50 Z" class="dd-fill"/>
+          <path d="M54 22 C46 16 44 11 46 7 C48 4 52 5 54 8 C56 5 60 4 62 7 C64 11 62 16 54 22 Z" class="dd-fill"/>
+          <path d="M60 36 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z"/>
+        </svg>
+        <svg class="fp-doodle dd-sunflower" viewBox="0 0 90 150" aria-hidden="true">
+          <path d="M45 62 C44 90 47 115 44 146"/>
+          <path d="M45 104 C30 92 18 96 12 104 C24 112 36 110 45 104 Z" class="dd-leaf"/>
+          <path d="M46 122 C60 110 72 114 78 121 C66 129 54 128 46 122 Z" class="dd-leaf"/>
+          <g class="dd-petals">
+            <ellipse cx="45" cy="16" rx="7" ry="13"/><ellipse cx="45" cy="56" rx="7" ry="13"/>
+            <ellipse cx="25" cy="36" rx="13" ry="7"/><ellipse cx="65" cy="36" rx="13" ry="7"/>
+            <ellipse cx="31" cy="22" rx="7" ry="13" transform="rotate(-45 31 22)"/><ellipse cx="59" cy="22" rx="7" ry="13" transform="rotate(45 59 22)"/>
+            <ellipse cx="31" cy="50" rx="7" ry="13" transform="rotate(45 31 50)"/><ellipse cx="59" cy="50" rx="7" ry="13" transform="rotate(-45 59 50)"/>
+          </g>
+          <circle cx="45" cy="36" r="11" class="dd-seed"/>
+          <path d="M40 33 h.1 M45 31 h.1 M50 34 h.1 M42 39 h.1 M48 40 h.1" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <svg class="fp-doodle dd-ticket" viewBox="0 0 120 58" aria-hidden="true">
+          <path d="M6 6 H114 V20 C108 20 108 38 114 38 V52 H6 V38 C12 38 12 20 6 20 Z" class="dd-paper"/>
+          <path d="M88 8 V50" stroke-dasharray="3 4"/>
+          <text x="47" y="27" text-anchor="middle">ADMIT</text>
+          <text x="47" y="44" text-anchor="middle">TWO</text>
+          <path d="M101 25 C97 22 96 19 98 17 C99 15 101 16 101 18 C101 16 104 15 105 17 C106 19 105 22 101 25 Z" class="dd-fill" transform="translate(0 8)"/>
+        </svg>
+        <svg class="fp-doodle dd-sparkles" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M18 4 l3 10 l10 3 l-10 3 l-3 10 l-3 -10 l-10 -3 l10 -3 z"/>
+          <path d="M44 34 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 z"/>
+          <circle cx="46" cy="12" r="1.6" fill="currentColor"/>
+        </svg>
       </div>
       <div class="page-foot">
         <button class="next-link" type="button" data-goto="things-scene" data-text="firstPage.next"></button>

@@ -123,31 +123,6 @@
     });
   }
 
-  /* ---------- first page: the photobooth strips since ---------- */
-  (function () {
-    var list = (C.firstPage && Array.isArray(C.firstPage.strips)) ? C.firstPage.strips : [];
-    var row = $('#strip-row'), box = $('#strips');
-    if (!row || !box) return;
-    list.filter(function (s) { return s && has(s.file); }).forEach(function (s, i) {
-      var fig = document.createElement('figure');
-      fig.className = 'print strip-print';
-      fig.hidden = true;
-      fig.innerHTML = '<span class="tape ' + (i % 2 ? 'tape-d' : 'tape-c') + '" aria-hidden="true"></span><div class="print-img"></div>';
-      box.appendChild(fig);
-      var img = new Image();
-      img.decoding = 'async';
-      img.alt = has(s.alt) ? s.alt : '';
-      img.onload = function () {
-        $('.print-img', fig).appendChild(img);
-        if (has(s.caption)) { var c = document.createElement('figcaption'); c.className = 'hand'; c.textContent = s.caption; fig.appendChild(c); }
-        fig.hidden = false;
-        row.hidden = false;
-      };
-      img.onerror = function () { if (fig.parentNode) fig.parentNode.removeChild(fig); };
-      img.src = ASSETS + encodeURIComponent(s.file.trim());
-    });
-  })();
-
   /* ---------- the months after: built from content.year.moments ---------- */
   var momentsEl = $('#moments');
   var yearCfg = C.year || {};
