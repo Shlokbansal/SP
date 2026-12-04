@@ -239,9 +239,9 @@ function gatePage(req, res, status, message) {
   const o = origin(req);
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A little notebook</title>
+<title>1 year of Us</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta property="og:title" content="A little notebook">
+<meta property="og:title" content="1 year of Us">
 <meta property="og:description" content="">
 <meta property="og:image" content="${esc(o)}/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

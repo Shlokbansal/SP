@@ -34,7 +34,7 @@ async function run() {
   console.log('\nRecipient view access test\n');
   const home = await req('GET', '/', { headers: { Accept: 'text/html' } });
   check('home page without login shows the lock screen', home.status === 200 && home.body.includes('passphrase') && !home.body.includes('room-art'));
-  check('lock screen has a neutral preview title', home.body.includes('<title>A little notebook</title>'));
+  check('lock screen has the preview title', home.body.includes('<title>1 year of Us</title>'));
   // Words that must never appear before unlocking: read from your private content file, not hardcoded here.
   const secrets = ['anniversary'];
   try {

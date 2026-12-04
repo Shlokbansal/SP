@@ -86,7 +86,7 @@ TRUST_PROXY=1 npm run recipient
 cloudflared tunnel --url http://localhost:8080
 ```
 
-With `TRUST_PROXY=1`, cookies are marked Secure over HTTPS and rate limiting uses her real IP. Set `PUBLIC_URL=https://…` if the share image doesn't appear in the preview. The link preview shows only "A little notebook" and plain dotted paper.
+With `TRUST_PROXY=1`, cookies are marked Secure over HTTPS and rate limiting uses her real IP. Set `PUBLIC_URL=https://…` if the share image doesn't appear in the preview. The link preview shows only "1 year of Us" and plain dotted paper.
 
 ## Privacy
 
