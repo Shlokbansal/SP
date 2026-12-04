@@ -252,8 +252,9 @@ function gatePage(req, res, status, message) {
 </head><body>
 <main class="gate">
   <form method="post" action="/unlock" autocomplete="off">
-    <label for="pw">This little notebook is locked.</label>
-    ${ACCESS.hint ? `<p class="hint">${esc(ACCESS.hint)}</p>` : ''}
+    <p class="lead">This little notebook is locked.</p>
+    <label for="pw">Password:</label>
+    ${ACCESS.hint ? `<p class="hint"><b>Hint:</b> ${esc(ACCESS.hint)}</p>` : ''}
     <input id="pw" name="passphrase" type="password" required autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
     ${message ? `<p class="msg" role="alert">${esc(message)}</p>` : ''}
     <button type="submit">Open</button>
@@ -270,7 +271,7 @@ font:19px/1.5 "Iowan Old Style",Palatino,Georgia,serif}
 .gate form{width:min(100%,360px);padding:34px 24px 28px;border-radius:8px;background:#f7efdf;
 background-image:radial-gradient(circle at 1px 1px,rgba(92,70,48,.3) 1.15px,transparent 1.6px);background-size:22px 22px;
 box-shadow:0 14px 30px -12px rgba(60,40,20,.4);display:grid;gap:14px}
-label{font-size:1.25rem}.hint{margin:-6px 0 0;color:#6c5d50;font-style:italic}
+.lead{margin:0 0 4px;font-size:1.25rem}label{font-weight:700;font-size:1.05rem;margin-bottom:-6px}.hint{margin:0;color:#6c5d50;font-style:italic}.hint b{font-style:normal;color:#33281f}
 input{font:inherit;font-size:1.1rem;padding:12px 14px;min-height:50px;border:1.5px solid #8a7666;border-radius:8px;background:#fffdf7;color:#33281f}
 input:focus{outline:3px solid #1f5fbf;outline-offset:2px}
 button{font:600 1.05rem -apple-system,Helvetica,Arial,sans-serif;min-height:52px;border:0;border-radius:999px;background:#b85d12;color:#fff;cursor:pointer}
