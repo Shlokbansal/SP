@@ -240,7 +240,8 @@
     });
     var nParas = body.children.length;
     var closingEl = $('#letter .closing'); if (closingEl) closingEl.style.setProperty('--i', nParas + 1);
-    var sq = $('#squeeze'); if (sq) sq.style.setProperty('--i', nParas + 2);
+    var vc = $('#voice'); if (vc) vc.style.setProperty('--i', nParas + 2);
+    var sq = $('#squeeze'); if (sq) sq.style.setProperty('--i', nParas + 3);
   }
 
   /* ---------- little hearts that burst out of things (skipped with reduced motion) ---------- */

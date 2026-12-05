@@ -440,15 +440,6 @@
           <p class="closing hand"><span data-text="letter.closing"></span><br><span class="signature" data-text="letter.signature"></span></p>
           <svg class="letter-lily" viewBox="0 0 120 220" aria-hidden="true"><use href="#lily"/></svg>
         </div>
-
-        <div class="squeeze" id="squeeze" hidden>
-          <button class="btn btn-squeeze" id="squeeze-btn" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.4 3.5 7 3.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 2.6 0 5 2 5 5.1C22 12.5 19 16 12 21z" fill="currentColor"/></svg>
-            <span data-text="letter.squeezeButton"></span>
-          </button>
-          <p class="hand squeeze-note" id="squeeze-note" aria-live="polite"></p>
-        </div>
-
         <div class="voice" id="voice" hidden>
           <button class="btn btn-voice" id="voice-btn" type="button" aria-pressed="false">
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -457,6 +448,14 @@
           </button>
           <div class="voice-bar" aria-hidden="true"><span id="voice-progress"></span></div>
           <audio id="voice-audio" preload="none"></audio>
+        </div>
+
+        <div class="squeeze" id="squeeze" hidden>
+          <button class="btn btn-squeeze" id="squeeze-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.4 3.5 7 3.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 2.6 0 5 2 5 5.1C22 12.5 19 16 12 21z" fill="currentColor"/></svg>
+            <span data-text="letter.squeezeButton"></span>
+          </button>
+          <p class="hand squeeze-note" id="squeeze-note" aria-live="polite"></p>
         </div>
 
         <div class="page-foot end-foot">
