@@ -60,6 +60,9 @@ window.PREETHI_CORNER = {
   cover: {
     stamp: "[stamp]",
     line: "[line]",
+    sub: "",          // optional small line under it
+    since: "",        // "YYYY-MM-DD": shows a live together-for counter
+    sinceLabel: "together for",
     button: "[button]"
   },
 
@@ -124,6 +127,8 @@ window.PREETHI_CORNER = {
       "[paragraph]",
       "[paragraph]"
     ],
+    squeezeButton: "",  // optional button after the signature that bursts hearts
+    squeezeNotes: [],  // lines shown on each tap
     closing: "[closing]",
     signature: "[signature]",
     startOver: "[startOver]"

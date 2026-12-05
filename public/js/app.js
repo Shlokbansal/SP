@@ -208,6 +208,15 @@
     }
     momentsEl.appendChild(li);
   });
+  if ('IntersectionObserver' in window && !reduced()) {
+    root.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    [].forEach.call(momentsEl.children, function (li) { io.observe(li); });
+  }
   if (!momentsEl.children.length) {
     // nothing configured: the page is skipped entirely
     $$('[data-goto="year-scene"]').forEach(function (b) {
@@ -223,12 +232,77 @@
       paras = paras.concat(C.letter.oneRealMemory.split(/\n\s*\n/));
     }
     paras = paras.concat(C.letter.after || []);
-    paras.filter(has).forEach(function (txt) {
+    paras.filter(has).forEach(function (txt, i) {
       var p = document.createElement('p');
       p.textContent = txt.trim();
+      p.style.setProperty('--i', i + 1);
       body.appendChild(p);
     });
+    var nParas = body.children.length;
+    var closingEl = $('#letter .closing'); if (closingEl) closingEl.style.setProperty('--i', nParas + 1);
+    var sq = $('#squeeze'); if (sq) sq.style.setProperty('--i', nParas + 2);
   }
+
+  /* ---------- little hearts that burst out of things (skipped with reduced motion) ---------- */
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.4 3.5 7 3.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 2.6 0 5 2 5 5.1C22 12.5 19 16 12 21z" fill="currentColor"/></svg>';
+  var HEART_COLORS = ['#e07a7a', '#f0a0a0', '#c94f4f', '#f3b664', '#ffd1d1', '#e98b6d'];
+  function burst(el, count, spread) {
+    if (reduced() || !el) return;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var layer = document.createElement('div');
+    layer.className = 'heart-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < count; i++) {
+      var h = document.createElement('span');
+      h.className = 'flying-heart';
+      h.innerHTML = HEART;
+      var ang = Math.random() * Math.PI * 2;
+      var dist = (spread || 140) * (0.45 + Math.random() * 0.75);
+      h.style.left = cx + 'px';
+      h.style.top = cy + 'px';
+      h.style.color = HEART_COLORS[i % HEART_COLORS.length];
+      h.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      h.style.setProperty('--dy', Math.round(Math.sin(ang) * dist * 0.8 - 70) + 'px');
+      h.style.setProperty('--rot', Math.round(Math.random() * 70 - 35) + 'deg');
+      h.style.setProperty('--sz', (12 + Math.random() * 16).toFixed(1) + 'px');
+      h.style.animationDelay = (Math.random() * 0.18).toFixed(2) + 's';
+      layer.appendChild(h);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { drop(layer); }, 2200);
+  }
+
+  /* ---------- cover: how long we've been together, ticking ---------- */
+  (function () {
+    var box = $('#together'), out = $('#together-count');
+    var since = C.cover && C.cover.since;
+    if (!box || !out || !has(since)) return;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(since.trim());
+    if (!m) return;
+    var start = new Date(+m[1], +m[2] - 1, +m[3]);
+    function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var now = new Date();
+      if (now < start) { box.hidden = true; return; }
+      var years = now.getFullYear() - start.getFullYear();
+      var anniv = new Date(start); anniv.setFullYear(start.getFullYear() + years);
+      if (anniv > now) { years--; anniv = new Date(start); anniv.setFullYear(start.getFullYear() + years); }
+      var ms = now - anniv;
+      var days = Math.floor(ms / 864e5); ms -= days * 864e5;
+      var hrs = Math.floor(ms / 36e5); ms -= hrs * 36e5;
+      var mins = Math.floor(ms / 6e4); ms -= mins * 6e4;
+      var secs = Math.floor(ms / 1e3);
+      var parts = [];
+      if (years) parts.push(plural(years, 'year'));
+      parts.push(plural(days, 'day'));
+      out.textContent = parts.join(', ') + ', ' + hrs + 'h ' + pad(mins) + 'm ' + pad(secs) + 's';
+      box.hidden = false;
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
 
   /* ---------- scene navigation ---------- */
   var scenes = $$('.scene');
@@ -362,6 +436,7 @@
       if (found === total && has(C.corner.allFound)) {
         var done = document.createElement('span'); done.className = 'all-found'; done.textContent = C.corner.allFound;
         tapNote.appendChild(done);
+        setTimeout(function () { burst(done, 30, 180); }, 120);
       }
     });
   });
@@ -374,16 +449,35 @@
     if (envelope.getAttribute('data-open') === 'true') return;
     envelope.setAttribute('data-open', 'true');
     openEnv.hidden = true;
+    burst(envelope, 40, 220);
     $('#envelope-wrap').classList.add('is-leaving');
     setTimeout(function () {
       $('#envelope-wrap').hidden = true;
+      if (!reduced()) $('#letter').classList.add('is-reading');
       $('#letter').hidden = false;
       window.scrollTo(0, 0);
       $('#letter-greeting').focus({ preventScroll: true });
     }, wait(1400));
   }
   openEnv.addEventListener('click', openLetter);
+  var openNoteBtn = $('#open-note');
+  if (openNoteBtn) openNoteBtn.addEventListener('click', function () { burst(openNoteBtn, 16, 120); });
   envelope.addEventListener('click', openLetter);
+
+  /* ---------- squeeze button after the signature ---------- */
+  (function () {
+    var box = $('#squeeze'), btn = $('#squeeze-btn'), note = $('#squeeze-note');
+    var lines = (C.letter && Array.isArray(C.letter.squeezeNotes)) ? C.letter.squeezeNotes.filter(has) : [];
+    if (!box || !btn || !has(C.letter && C.letter.squeezeButton)) return;
+    box.hidden = false;
+    var n = 0;
+    btn.addEventListener('click', function () {
+      burst(btn, 22 + Math.min(n, 6) * 4, 160 + Math.min(n, 6) * 15);
+      if (lines.length) note.textContent = lines[Math.min(n, lines.length - 1)];
+      n++;
+      btn.classList.remove('is-squished'); void btn.offsetWidth; btn.classList.add('is-squished');
+    });
+  })();
 
   /* ---------- optional voice note: never autoplays ---------- */
   function setupVoice() {

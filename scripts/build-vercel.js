@@ -44,6 +44,8 @@ function copyDir(src, dst) {
 copyDir(path.join(root, 'public'), out);
 copyDir(path.join(root, 'private', 'assets'), path.join(out, 'private', 'assets'));
 fs.copyFileSync(path.join(root, 'private', 'content.js'), path.join(out, 'private', 'content.js'));
+// a personal link-preview image, if there is one, replaces the neutral share.png (kept out of git)
+if (fs.existsSync(path.join(root, 'private', 'share.png'))) fs.copyFileSync(path.join(root, 'private', 'share.png'), path.join(out, 'share.png'));
 const idx = path.join(out, 'index.html');
 fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace(/__ORIGIN__/g, publicUrl));
 
